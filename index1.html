@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MILLIONAIRE NIGHT</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--g:#ffd24a;--c:#22d3ee;--p:#a855f7;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 30%,#14204a,#050816 70%);color:#eaf0ff;font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden;transition:box-shadow .4s}
+#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+#app{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center;padding:12px}
+.card{width:100%;max-width:980px;background:rgba(14,22,60,.6);backdrop-filter:blur(14px);border:1px solid rgba(120,160,255,.25);border-radius:20px;padding:18px;box-shadow:0 0 40px rgba(59,130,246,.2)}
+.c{text-align:center;max-width:560px}
+h1{font-size:clamp(28px,7vw,52px);margin:.2em 0;background:linear-gradient(90deg,var(--g),#fff,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px}
+.sub{color:#b8c6ff}.gold{color:var(--g)}
+.btn{min-height:46px;min-width:46px;padding:10px 16px;border-radius:12px;border:1px solid rgba(120,160,255,.4);background:rgba(30,45,110,.6);color:#fff;font-size:16px;cursor:pointer;margin:5px;font-family:inherit}
+.btn:hover:not(:disabled){box-shadow:0 0 16px var(--c);border-color:var(--c)}.btn:disabled{opacity:.35;cursor:not-allowed}
+.big{font-size:20px;padding:14px 28px;background:linear-gradient(135deg,#7c3aed,#2563eb);font-weight:700}
+.pulse{animation:pl 1.6s infinite}@keyframes pl{50%{transform:scale(1.06);box-shadow:0 0 30px var(--p)}}
+.gm{display:grid;grid-template-columns:1fr 200px;gap:14px}.gm1{display:block}
+@media(max-width:800px){.gm{grid-template-columns:1fr}}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:18px}
+.chip{padding:5px 10px;border:2px solid;border-radius:20px;font-size:14px}.chip.on{background:rgba(255,255,255,.18);box-shadow:0 0 12px currentColor}
+.qt{font-size:clamp(18px,3.2vw,26px);padding:16px;text-align:center;border:1px solid var(--c);border-radius:14px;background:rgba(0,0,30,.5);margin:10px 0;box-shadow:0 0 20px rgba(34,211,238,.25)}
+.as{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:600px){.as{grid-template-columns:1fr}}
+.ans{text-align:left;font-size:17px;margin:0;min-height:54px}
+.sel{border-color:var(--g)!important;box-shadow:0 0 18px var(--g);background:rgba(120,90,0,.5)}
+.good{background:#0a7a3a!important;box-shadow:0 0 24px #22ff88}.badc{background:#9a1020!important;box-shadow:0 0 24px #ff3050}.off{visibility:hidden}
+.ctl{text-align:center;margin-top:8px;min-height:60px}.msg{text-align:center;font-size:18px;min-height:26px;color:var(--g);margin-top:6px}
+.lad{background:rgba(0,0,30,.4);border-radius:12px;padding:8px;font-size:14px;align-self:start}.lad summary{cursor:pointer;min-height:30px}
+.lad div{padding:3px 8px;border-radius:6px}.lad .sf{color:var(--g);font-weight:700}.lad .dn{opacity:.45}.lad .cur{background:var(--p);color:#fff;box-shadow:0 0 12px var(--p)}
+.shake{animation:sh .5s}@keyframes sh{20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+#modal{position:fixed;inset:0;z-index:5;background:rgba(0,0,10,.75);display:none;align-items:center;justify-content:center;padding:16px}
+#modal .card{max-width:480px;text-align:center}
+.bar{display:flex;align-items:flex-end;justify-content:center;gap:14px;height:170px;margin:12px 0}.bar div{width:50px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bar i{display:block;width:100%;background:linear-gradient(var(--c),var(--p));border-radius:6px 6px 0 0;height:0;transition:height 1.2s}
+.stats{display:flex;justify-content:center;gap:16px;font-size:20px;margin:10px 0;flex-wrap:wrap}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:14px 0}.pod div{width:90px;border-radius:8px 8px 0 0;padding:6px 2px;font-weight:700;word-break:break-word;animation:up 1s both}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+input,select{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid #567;background:#0b1233;color:#fff;margin:4px;width:calc(100% - 8px);max-width:320px}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:6;animation:fall linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#123;padding:10px 18px;border-radius:12px;z-index:9;display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><canvas id="bg"></canvas><div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script>
+(()=>{
+"use strict";
+/* ===== CONFIG ===== */
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const PR=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000],SAFE=[4,9];
+const COL=['#22d3ee','#ffd24a','#f472b6','#4ade80','#a78bfa','#fb923c','#60a5fa','#f87171'];
+const fmt=n=>n.toLocaleString('de-DE'),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rnd=a=>a[Math.random()*a.length|0];
+const PRS=["Əla! Bu cavabı heç professor belə bilməzdi!","Bu dəfə bəxt sənin tərəfindədir!","Bu cavab ailə tarixində qalacaq!","Sən doğrudan da bunu bilirdin? 😄","Alqışlar! Beyin işləyir! 🧠"];
+const FLS=["Hamı sənə baxırdı, əmin idin? 😅","Eybi yox, bəxt növbəti dəfə gülər!","Bu sual çətin idi, bəhanə hazırdır! 😄","Ürəyin dediyini yox, beynin dediyini dinlə!","Ailə məclisində bu mövzu uzun müzakirə olunacaq! 😂"];
+/* ===== QUESTIONS: [text, correct, wrong1, wrong2, wrong3, tier 0 easy/1 medium/2 hard/3 funny] ===== */
+const Q=[
+["Azərbaycanın paytaxtı hansı şəhərdir?","Bakı","Gəncə","Sumqayıt","Şəki",0],
+["Bir həftədə neçə gün var?","7","5","6","8",0],
+["Günəş sistemində ən böyük planet hansıdır?","Yupiter","Mars","Venera","Yer",0],
+["Su neçə dərəcə Selsidə donur?","0","10","100","-10",0],
+["Arı hansı məhsulu istehsal edir?","Bal","Süd","Yağ","Pendir",0],
+["Bir ildə neçə ay var?","12","10","11","13",0],
+["Qırmızı və sarı rəng qarışdıqda hansı rəng alınır?","Narıncı","Yaşıl","Bənövşəyi","Qəhvəyi",0],
+["Dünyanın ən hündür dağı hansıdır?","Everest","Elbrus","Fuciyama","Ararat",0],
+["Azərbaycanda çay ənənəvi olaraq hansı formalı stəkanda verilir?","Armudu","Silindr","Kub","Üçbucaq",0],
+["Plov əsasən hansı taxıldan hazırlanır?","Düyü","Qarğıdalı","Arpa","Darı",0],
+["Futbolda bir komanda meydanda neçə oyunçu ilə oynayır?","11","9","10","12",0],
+["Hansı heyvan \"miyav\" deyir?","Pişik","İt","Dovşan","Toyuq",0],
+["Azərbaycanın ən uzun çayı hansıdır?","Kür","Araz","Samur","Qanıx",1],
+["Xəzər dənizi coğrafi baxımdan dünyanın ən böyük nəyi sayılır?","Gölü","Körfəzi","Çayı","Adası",1],
+["\"Mona Liza\" əsərinin müəllifi kimdir?","Leonardo da Vinçi","Mikelancelo","Pikasso","Van Qoq",1],
+["Suyun kimyəvi formulu hansıdır?","H2O","CO2","O2","NaCl",1],
+["Yetkin insanın skeletində neçə sümük var?","206","150","306","106",1],
+["\"Xəmsə\" əsərinin müəllifi kimdir?","Nizami Gəncəvi","Füzuli","Nəsimi","Xaqani",1],
+["2018-ci il Dünya Çempionatının qalibi hansı komanda oldu?","Fransa","Xorvatiya","Braziliya","Almaniya",1],
+["Kompüterdə RAM nəyi bildirir?","Operativ yaddaş","Prosessor","Video kart","Klaviatura",1],
+["Bitkilər fotosintez zamanı havadan hansı qazı udur?","Karbon qazı","Oksigen","Azot","Hidrogen",1],
+["Qız Qalası hansı şəhərdə yerləşir?","Bakı","Şəki","Gəncə","Naxçıvan",1],
+["Pi ədədi təqribən nəyə bərabərdir?","3,14","2,71","1,62","4,13",1],
+["Ən sürətli quru heyvanı hansıdır?","Gepard","Aslan","At","Canavar",1],
+["Suşi hansı ölkənin milli yeməyidir?","Yaponiya","Çin","Koreya","Tailand",1],
+["Azərbaycan Xalq Cümhuriyyəti hansı ildə yaradılıb?","1918","1920","1991","1905",2],
+["Yeganə cüt sadə ədəd hansıdır?","2","4","0","6",2],
+["Qızılın kimyəvi simvolu hansıdır?","Au","Ag","Gd","Go",2],
+["Dünyanın ən dərin gölü hansıdır?","Baykal","Viktoriya","Superior","Titikaka",2],
+["Penisilini kim kəşf edib?","Aleksandr Fleminq","Lui Paster","Robert Kox","Edvard Cenner",2],
+["Aya ilk ayaq basan insan kimdir?","Nil Armstronq","Yuri Qaqarin","Buzz Oldrin","Con Qlenn",2],
+["Mendeleyev cədvəlində 1 nömrəli element hansıdır?","Hidrogen","Helium","Litium","Oksigen",2],
+["İşığın boşluqda sürəti təqribən nə qədərdir?","300 000 km/s","150 000 km/s","30 000 km/s","3 000 000 km/s",2],
+["Birinci Dünya müharibəsi hansı ildə başlayıb?","1914","1939","1905","1918",2],
+["Dünyanın ən böyük okeanı hansıdır?","Sakit okean","Atlantik okeanı","Hind okeanı","Şimal Buzlu okeanı",2],
+["Günəş işığının təsirilə dərimizdə hansı vitamin yaranır?","D","C","A","B12",2],
+["\"Ulduzlu gecə\" rəsminin müəllifi kimdir?","Van Qoq","Mone","Dali","Rembrandt",2],
+["Doğum günü tortunun şamını üfürməzdən əvvəl adətən nə edilir?","Arzu tutulur","Tort yeyilir","Çay süzülür","Yuxuya gedilir",3],
+["Pişik gün ərzində orta hesabla nə qədər yatır?","12–16 saat","1–2 saat","4 saat","24 saat",3],
+["Pinqvinlər təbii şəraitdə harada yaşayır?","Cənub yarımkürəsində","Şimal qütbündə","Səhrada","Tropik meşədə",3],
+["Kosmosa uçan ilk itin adı nə idi?","Layka","Bəlka","Muxtar","Reks",3]
+];
+/* ===== QUESTION DATABASE v2: categories, packs, audit ===== */
+const CATS=['Ümumi bilik','Azərbaycan tarixi','Dünya tarixi','Coğrafiya','Elm','Texnologiya','Riyaziyyat','Məntiq','Kino','Musiqi','İdman','Təbiət','Heyvanlar','Ədəbiyyat','İncəsənət və mədəniyyət','Məşhur şəxslər','İxtiralar','Kosmos və astronomiya','Yemək və mətbəx','Maraqlı faktlar'];
+const OLDC=[3,0,17,4,12,0,14,3,18,18,10,12,3,3,14,4,4,13,10,5,11,1,6,12,18,1,6,4,3,16,17,4,4,2,3,4,14,19,12,12,19];
+/* Pack 2 rows: [text, correct, wrong1, wrong2, wrong3, tier(0 easy/1 medium/2 hard), categoryIndex, explanation]. Append new rows here (or add Q3...). */
+const Q2=[
+["Azərbaycan Respublikası dövlət müstəqilliyini hansı ildə bərpa etdi?","1991","1918","1995","2003",0,1,"Müstəqillik haqqında Konstitusiya Aktı 18 oktyabr 1991-ci ildə qəbul edilib."],
+["Azərbaycan bayrağında neçə üfüqi zolaq var?","3","2","4","5",0,1,"Bayraqda mavi, qırmızı və yaşıl zolaqlar var."],
+["Babək hansı hərəkatın rəhbəri olub?","Xürrəmilər hərəkatı","Səfəvilər hərəkatı","Atabəylər hərəkatı","Şirvanşahlar hərəkatı",1,1,"Babək IX əsrdə ərəb xilafətinə qarşı xürrəmi üsyanına başçılıq edib."],
+["Azərbaycan Respublikasının Dövlət Himninin musiqisini kim bəstələyib?","Üzeyir Hacıbəyli","Qara Qarayev","Fikrət Əmirov","Müslüm Maqomayev",1,9,"Musiqisi Üzeyir Hacıbəyliyə, sözləri Əhməd Cavada məxsusdur."],
+["\"Ölülər\" komediyasının müəllifi kimdir?","Cəlil Məmmədquluzadə","Mirzə Fətəli Axundzadə","Cəfər Cabbarlı","Hüseyn Cavid",1,13,"Pyes 1909-cu ildə yazılıb."],
+["Azərbaycanın ən hündür dağı hansıdır?","Bazardüzü","Şahdağ","Tufandağ","Qızyurdu",1,3,"Bazardüzü Böyük Qafqazdadır, hündürlüyü 4466 metrdir."],
+["Azərbaycanın şərq sahillərini hansı dəniz yuyur?","Xəzər dənizi","Qara dəniz","Aralıq dənizi","Baltik dənizi",0,3,"Azərbaycan Xəzər dənizinin qərb sahilində yerləşir."],
+["Sahəsinə görə dünyanın ən böyük ölkəsi hansıdır?","Rusiya","Kanada","Çin","ABŞ",1,3,"Rusiyanın sahəsi 17 milyon kvadrat kilometrdən çoxdur."],
+["Nil çayı hansı qitədə yerləşir?","Afrika","Asiya","Avropa","Cənubi Amerika",0,3,"Nil Afrikanın şimal-şərqindən axıb Aralıq dənizinə tökülür."],
+["Səsin havada sürəti təqribən nə qədərdir?","340 m/s","34 m/s","3400 m/s","300 000 km/s",2,4,"Otaq temperaturunda səs saniyədə təxminən 340 metr yol gedir."],
+["İnsan bədənində qanı dövr etdirən orqan hansıdır?","Ürək","Ağciyər","Qaraciyər","Böyrək",0,4,"Ürək əzələ nasosu kimi qanı damarlara vurur."],
+["Yer səthinin təqribən neçə faizini su əhatə edir?","71","50","30","90",1,11,"Okeanlar və dənizlər planetin səthinin təxminən 71 faizini tutur."],
+["Dünyanın ən böyük heyvanı hansıdır?","Mavi balina","Afrika fili","Zürafə","Kaşalot",0,12,"Mavi balina 30 metrə qədər uzunluğa çatır."],
+["Dəvənin donqarında əsasən nə toplanır?","Yağ","Su","Qum","Hava",1,12,"Donqar enerji ehtiyatı olan yağ toplayır."],
+["Günəşə ən yaxın planet hansıdır?","Merkuri","Venera","Mars","Yer",1,17,"Merkuri Günəşə ən yaxın və ən kiçik planetdir."],
+["Yer Günəş ətrafında bir tam dövrəni təqribən nə qədər vaxta başa vurur?","365 gün","30 gün","24 saat","10 il",0,17,"Bir il təxminən 365 gün çəkir."],
+["Piti ənənəvi olaraq hansı ətdən hazırlanır?","Qoyun əti","Balıq əti","Toyuq əti","Mal əti",1,18,"Piti qoyun ətindən, noxudla küpdə bişirilir."],
+["Hansı süd məhsulu südün mayalanması ilə hazırlanır?","Qatıq","Kərə yağı","Qaymaq","Süd tozu",0,18,"Qatıq süd mayalandıqda alınır."],
+["Yay Olimpiya oyunları neçə ildən bir keçirilir?","4","2","3","5",0,10,"Olimpiya oyunları hər dörd ildən bir təşkil olunur."],
+["Şahmat taxtasında neçə xana var?","64","32","100","48",0,10,"Taxta 8×8 xanadan ibarətdir."],
+["12 × 12 neçə edir?","144","124","122","154",0,6,"12 vurulsun 12 = 144."],
+["Üçbucağın daxili bucaqlarının cəmi neçə dərəcədir?","180","360","90","270",1,6,"Hər üçbucaqda bucaqların cəmi 180 dərəcədir."],
+["Sırada növbəti ədəd hansıdır: 2, 4, 8, 16, ...?","32","24","30","20",1,7,"Hər ədəd əvvəlkinin iki mislidir."],
+["Bir kərpicin çəkisi 1 kq və kərpicin yarısı qədərdir. Kərpic neçə kq-dır?","2","1,5","3","1",2,7,"x = 1 + x/2 tənliyindən x = 2."],
+["Telefon üçün 1876-cı ildə patent alan ixtiraçı kimdir?","Aleksandr Bell","Tomas Edison","Nikola Tesla","Quqlielmo Markoni",1,16,"Bell 1876-cı ildə telefon patentini qeydiyyatdan keçirib."],
+["Avropada hərəkətli hərflərlə çap dəzgahını kim yaradıb?","İohann Qutenberq","Leonardo da Vinçi","Qalileo Qaliley","Kristofor Kolumb",2,16,"Qutenberq bunu XV əsrin ortalarında yaradıb."],
+["Veb səhifələrin strukturunu təsvir etmək üçün hansı dil istifadə olunur?","HTML","MP3","Excel","Photoshop",1,5,"HTML veb səhifənin başlıq, mətn, şəkil kimi hissələrini işarələyir."],
+["\"Titanik\" filminin rejissoru kimdir?","Ceyms Kameron","Stiven Spilberq","Kventin Tarantino","Kristofer Nolan",1,8,"Film 1997-ci ildə ekrana çıxıb."],
+["Üzeyir Hacıbəylinin \"Arşın mal alan\" əsəri hansı janra aiddir?","Musiqili komediya","Faciə","Simfoniya","Balet",1,9,"Əsər 1913-cü ildə yazılmış musiqili komediyadır."],
+["Aşağıdakılardan hansı Azərbaycan xalq rəqsidir?","Yallı","Vals","Flamenko","Tanqo",0,14,"Yallı kollektiv ifa olunan qədim xalq rəqsidir."],
+["Qobustan qayaüstü təsvirləri hansı təşkilatın Dünya İrsi siyahısındadır?","UNESCO","NATO","OPEC","FIFA",1,14,"Qobustan 2007-ci ildə UNESCO siyahısına daxil edilib."],
+["Alber Eynşteyn hansı nəzəriyyənin müəllifidir?","Nisbilik nəzəriyyəsi","Təkamül nəzəriyyəsi","Hüceyrə nəzəriyyəsi","Oyun nəzəriyyəsi",1,15,"Xüsusi nisbilik nəzəriyyəsi 1905-ci ildə irəli sürülüb."],
+["Bakıda doğulmuş alim Lütfi Zadə hansı nəzəriyyənin yaradıcısıdır?","Qeyri-səlis məntiq","Nisbilik nəzəriyyəsi","Xaos nəzəriyyəsi","Kvant nəzəriyyəsi",2,15,"O, qeyri-səlis çoxluqlar nəzəriyyəsini 1965-ci ildə təqdim edib."],
+["Düzgün saxlandıqda praktiki olaraq xarab olmayan qida hansıdır?","Bal","Süd","Çörək","Təzə meyvə",1,19,"Balın tərkibi bakteriyaların çoxalmasına imkan vermir."],
+["İkinci Dünya müharibəsi hansı ildə sona çatdı?","1945","1944","1939","1950",1,2,"Müharibə 1945-ci ildə bitib."],
+["Kristofor Kolumb Amerikaya ilk səfərini hansı ildə etdi?","1492","1453","1517","1607",1,2,"Kolumb 1492-ci ildə Bahama adalarına çatıb."]
+];
+const DB=Q.map((r,i)=>[...r,OLDC[i],'']).concat(Q2).map((r,i)=>({id:'q'+String(i+1).padStart(4,'0'),t:r[0],o:r.slice(1,5),c:r[1],d:r[5]==3?0:r[5],k:CATS[r[6]],x:r[7]||''}));
+function audit(){const ids=new Set(),tx=new Set();let bad=0;DB.forEach(q=>{ids.add(q.id);tx.add(q.t.toLowerCase().trim());if(new Set(q.o).size!=4||q.o.filter(x=>x==q.c).length!=1||!q.k||q.d<0||q.d>2)bad++});return{count:DB.length,ids:ids.size,unique:tx.size,bad}}
+const AUD=audit();console.log('Sual bazası audit:',AUD);
+/* ===== AUDIO ===== */
+let AC,snd=localStorage.getItem('mn_snd')!=='0',music=0;
+function tone(f,d=.15,t='sine',v=.08,at=0){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+at;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const seq=(a,t='triangle',d=.18)=>a.forEach((f,i)=>tone(f,d,t,.09,i*d*.8));
+const SFX={click:()=>tone(660,.08,'square',.04),sel:()=>tone(880,.1),ok:()=>seq([523,659,784,1047]),bad:()=>seq([300,220,160,110],'sawtooth',.25),life:()=>seq([400,600,500,800],'sine'),win:()=>seq([523,659,784,1047,784,1047,1319],'triangle',.2),tick:()=>tone(1000,.05,'square',.04),rev:()=>seq([200,260,330],'sine',.2)};
+function startMusic(){if(music)return;music=1;setInterval(()=>[110,165,220].forEach(f=>tone(f,3.6,'sine',.025)),4000)}
+/* ===== 3D SCENE ===== */
+let R,SC,CA,pts,spots=[],boost=0,base=9,tz=9,cz=9,bt;
+function init3D(){
+ if(!window.THREE){$('#bg').style.display='none';return}
+ try{
+  R=new THREE.WebGLRenderer({canvas:$('#bg'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+  SC=new THREE.Scene();CA=new THREE.PerspectiveCamera(55,1,.1,100);
+  const M=(c,o)=>new THREE.MeshBasicMaterial(Object.assign({color:c},o));
+  const st=new THREE.Mesh(new THREE.CylinderGeometry(4,4.2,.3,64),M(0x0b1440));st.position.y=-1.5;SC.add(st);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(4.1,.06,8,96),M(0x22d3ee));ring.rotation.x=Math.PI/2;ring.position.y=-1.33;SC.add(ring);
+  const pod=new THREE.Mesh(new THREE.CylinderGeometry(.8,1,.8,24),M(0x7c3aed,{wireframe:true}));pod.position.y=-1;SC.add(pod);
+  [0x3b82f6,0xa855f7,0x22d3ee].forEach((c,i)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(1.2,9,24,1,true),M(c,{transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false}));m.position.set(Math.cos(i*2.1)*4,3,-2+Math.sin(i*2.1)*3);spots.push(m);SC.add(m)});
+  const n=300,a=new Float32Array(n*3);for(let i=0;i<n*3;i++)a[i]=(Math.random()-.5)*(i%3==1?8:20);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));
+  pts=new THREE.Points(g,new THREE.PointsMaterial({color:0xffd24a,size:.06,transparent:true,opacity:.75}));SC.add(pts);
+  rs();addEventListener('resize',rs);loop(0);
+ }catch(e){$('#bg').style.display='none'}
+}
+function rs(){R.setSize(innerWidth,innerHeight,false);CA.aspect=innerWidth/innerHeight;CA.updateProjectionMatrix();base=tz=innerWidth<innerHeight?13:9}
+function loop(t){requestAnimationFrame(loop);if(document.hidden)return;t/=1000;cz+=(tz-cz)*.06;
+ CA.position.set(RM?0:Math.sin(t*.2)*2,3,cz);CA.lookAt(0,0,0);
+ spots.forEach((s,i)=>{s.rotation.z=RM?0:Math.sin(t+i*2)*.4});pts.rotation.y+=.0006+boost;boost*=.97;R.render(SC,CA)}
+function burst(c){if(!pts)return;pts.material.color.set(c);boost=RM?0:.04;clearTimeout(bt);bt=setTimeout(()=>pts.material.color.set(0xffd24a),1600)}
+function shake(){if(RM)return;$('#app').classList.add('shake');document.body.style.boxShadow='inset 0 0 140px #f00';setTimeout(()=>{$('#app').classList.remove('shake');document.body.style.boxShadow=''},600)}
+function confetti(){if(RM)return;for(let i=0;i<50;i++){const s=document.createElement('span');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=rnd(COL);s.style.animationDuration=2+Math.random()*2.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}
+/* ===== STATE & QUESTION ENGINE ===== */
+const S={};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+const mk=q=>{const o=shuffle(q.o.slice());return{id:q.id,t:q.t,a:o,c:o.indexOf(q.c),d:q.d,k:q.k,x:q.x}};
+let REC=[];try{REC=JSON.parse(localStorage.getItem('mn_recent'))||[]}catch(e){}
+function mark(id){REC=REC.filter(x=>x!=id);REC.push(id);REC=REC.slice(-Math.floor(DB.length*.6));try{localStorage.setItem('mn_recent',JSON.stringify(REC))}catch(e){}}
+function pool(){let p=DB.filter(q=>!S.seen.has(q.id)&&(!S.cat||q.k==S.cat));
+ if(p.length<(S.mode=='c'?15:6)){p=DB.filter(q=>!S.seen.has(q.id));S.cmiss=!!S.cat}
+ if(!p.length){S.seen.clear();p=DB.slice()}return p}
+function take(p,d,n){const l=shuffle(p.filter(q=>q.d==d));return l.filter(q=>!REC.includes(q.id)).concat(l.filter(q=>REC.includes(q.id))).slice(0,n)}
+function fill(r,p,m){const ids=new Set(r.map(q=>q.id));return r.concat(shuffle(p.filter(q=>!ids.has(q.id))).slice(0,m-r.length))}
+function pick(mode,n){
+ const p=pool();let r;
+ if(mode=='c'){r=fill([0,1,2].flatMap(d=>take(p,d,5)),p,15).sort((a,b)=>a.d-b.d)}
+ else{const m=mode=='p'?Math.min(n,p.length):Math.min(p.length,60),e=Math.round(m*.35),md=Math.round(m*.4);r=shuffle(fill([...take(p,0,e),...take(p,1,md),...take(p,2,m-e-md)],p,m))}
+ r.forEach(q=>S.seen.add(q.id));return r.map(mk)}
+function begin(mode,pl){
+ startMusic();clearInterval(S.tm);
+ Object.assign(S,{mode,gid:(S.gid||0)+1,live:1,seen:new Set(),cmiss:0,i:0,ok:0,bad:0,sel:-1,lock:0,res:0,used:{},hid:[],pl:pl||[],turn:0,score:0,left:60,t0:Date.now(),msg:''});
+ S.qs=pick(mode,Math.min(S.pl.length*3,DB.length));if(S.cmiss)toast('Bu kateqoriyada kifayət qədər sual yoxdur — qarışıq seçildi');
+ if(mode=='q')S.tm=setInterval(()=>{S.left--;const e=$('#tm');if(e)e.textContent=S.left;if(S.left<=10)SFX.tick();if(S.left<=0)end('q')},1000);
+ show()}
+function show(){mark(S.qs[S.i].id);S.sel=-1;S.lock=0;S.res=0;S.hid=[];S.msg='';S.qt=Date.now();draw();if(S.mode!='q'){SFX.rev();tz=base-1.5;setTimeout(()=>tz=base,800)}}
+function ans(i){
+ if(!S.live||S.lock||S.res||S.hid.includes(i)||i<0||i>3)return;S.sel=i;SFX.sel();
+ if(S.mode=='q'){S.lock=1;const q=S.qs[S.i],g=S.gid;
+  if(i==q.c){S.ok++;S.score+=10+Math.max(0,5-((Date.now()-S.qt)/1000|0));SFX.ok();burst(0xffd24a)}else{S.bad++;SFX.bad();burst(0xff2d2d)}
+  S.res=1;draw();setTimeout(()=>{if(g!=S.gid)return;S.i++;if(S.i>=S.qs.length)S.qs=S.qs.concat(pick('q'));show()},650)}
+ else draw()}
+function cf(){if(!S.live||S.lock||S.res||S.sel<0)return;S.lock=1;draw();SFX.rev();const g=S.gid;setTimeout(()=>{if(g==S.gid)reveal()},RM?600:1800)}
+function reveal(){
+ const q=S.qs[S.i],ok=S.sel==q.c;S.res=1;S.right=ok;
+ if(ok){S.ok++;SFX.ok();burst(0xffd24a)}else{S.bad++;SFX.bad();burst(0xff2d2d);shake()}
+ if(S.mode=='p'){const p=S.pl[S.turn];ok?(p.s+=100,p.ok++):p.w++;S.msg=rnd(ok?PRS:FLS)}
+ draw()}
+function nxt(){
+ if(!S.live||!S.res||S.mode=='q')return;
+ if(S.mode=='c'){if(!S.right)return end('lose');if(S.i==14)return end('win');S.i++;show()}
+ else{S.i++;S.turn=(S.turn+1)%S.pl.length;if(S.i>=S.qs.length)end('p');else show()}}
+/* ===== LIFELINES ===== */
+function life(k){
+ if(S.mode!='c'||!S.live||S.lock||S.res||S.used[k])return;S.used[k]=1;SFX.life();const q=S.qs[S.i],d=q.d;
+ if(k=='f'){S.hid=shuffle([0,1,2,3].filter(i=>i!=q.c)).slice(0,2);if(S.hid.includes(S.sel))S.sel=-1;draw()}
+ if(k=='a'){
+  const w=q.a.map((_,i)=>S.hid.includes(i)?0:i==q.c?(4-d)*(.6+Math.random()):Math.random()*3),sum=w.reduce((a,b)=>a+b,0);
+  const p=w.map(x=>Math.round(x/sum*100));p[p.indexOf(Math.max(...p))]+=100-p.reduce((a,b)=>a+b,0);
+  draw();modal(`<h2>📊 Auditoriya səsverməsi</h2><div class="bar">${p.map((v,i)=>`<div><b>${v}%</b><i data-h="${v*1.4}"></i><span>${'ABCD'[i]}</span></div>`).join('')}</div><button class="btn" data-a="x">Bağla</button>`);
+  setTimeout(()=>document.querySelectorAll('.bar i').forEach(e=>e.style.height=e.dataset.h+'px'),60)}
+ if(k=='p'){
+  const L='ABCD'[q.c],W='ABCD'[rnd([0,1,2,3].filter(i=>i!=q.c&&!S.hid.includes(i)))],sure=Math.random()<.85-d*.2;
+  const t=sure?rnd([`Əminəm! Cavab ${L}-dir!`,`Bunu bilirəm, ${L}! Zəng üçün sağ ol!`]):rnd([`Hmm... ${Math.random()<.5?L:W} kimi görünür, amma 50-50-dir.`,`Bilmirəm ə... ${W}? Yox, ${L}? Qərar ver özün! 😅`,`Bir dəqiqə, Google-a baxım... ay bəs bu internet yoxdur! 😂`]);
+  draw();modal(`<h2>📞 Dostun zəngi</h2><p>☎️ Zəng gedir...</p><p id="ph" style="font-size:20px;min-height:60px"></p><button class="btn" data-a="x">Bağla</button>`);setTimeout(()=>{const e=$('#ph');if(e)e.textContent='🧑 «'+t+'»'},RM?0:1500)}}
+/* ===== UI ===== */
+const go=h=>{$('#app').innerHTML=h};
+function modal(h){const m=$('#modal');m.innerHTML=`<div class="card">${h}</div>`;m.style.display='flex'}
+function closeModal(){$('#modal').style.display='none'}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2000)}
+function menu(){clearInterval(S.tm);S.live=0;S.mode=null;closeModal();
+ go(`<div class="card c"><div style="font-size:56px">✨</div><h1>MILLIONAIRE NIGHT</h1><p class="sub">Bir sual hər şeyi dəyişə bilər!</p>
+ <button class="btn big pulse" data-a="start">▶ OYUNA BAŞLA</button><div><button class="btn" data-a="how">❓ Necə oynanır?</button><button class="btn" data-a="snd">${snd?'🔊 Səs: ON':'🔇 Səs: OFF'}</button><button class="btn" data-a="fs">⛶ Tam ekran</button></div></div>`)}
+function modes(){go(`<div class="card c"><h1 style="font-size:32px">Rejim seç</h1><p class="sub">Sual bazası: ${AUD.unique} unikal sual</p><label>Kateqoriya: <select id="ct"><option value="">Qarışıq (hamısı)</option>${CATS.map(c=>`<option ${S.cat==c?'selected':''}>${c}</option>`).join('')}</select></label>
+ <button class="btn big" style="width:90%" data-a="mode" data-v="c">💰 KLASSİK MİLYONÇU</button>
+ <button class="btn big" style="width:90%" data-a="mode" data-v="p">🎉 PARTY REJİMİ (2–8 oyunçu)</button>
+ <button class="btn big" style="width:90%" data-a="mode" data-v="q">⚡ SÜRƏTLİ MÜBARİZƏ (60 san)</button><br><button class="btn" data-a="menu">⬅ Geri</button></div>`)}
+function setup(){go(`<div class="card c"><h1 style="font-size:30px">🎉 Party Rejimi</h1><label>Oyunçu sayı: <select id="pc">${[2,3,4,5,6,7,8].map(n=>`<option>${n}</option>`).join('')}</select></label><div id="names"></div><button class="btn big" data-a="pgo">Başla</button><button class="btn" data-a="start">⬅ Geri</button></div>`);names(2)}
+function names(n){$('#names').innerHTML=[...Array(n)].map((_,i)=>`<input maxlength="14" placeholder="Oyunçu ${i+1}" style="border-left:8px solid ${COL[i]}">`).join('')}
+function draw(){
+ const q=S.qs[S.i],m=S.mode;let top='';
+ if(m=='c')top=`<b>Sual ${S.i+1}/15</b><b class="gold">${fmt(PR[S.i])} AZN</b>`;
+ if(m=='p')top=S.pl.map((p,i)=>`<span class="chip ${i==S.turn?'on':''}" style="border-color:${COL[i]};color:${COL[i]}">${esc(p.n)}: ${p.s}</span>`).join('');
+ if(m=='q')top=`<b>⏱ <span id="tm">${S.left}</span> san</b><b class="gold">Xal: ${S.score}</b>`;
+ const ans=q.a.map((x,i)=>`<button class="btn ans ${S.sel==i?'sel':''} ${S.hid.includes(i)?'off':''} ${S.res?(i==q.c?'good':i==S.sel?'badc':''):''}" data-a="ans" data-v="${i}">${'ABCD'[i]}: ${esc(x)}</button>`).join('');
+ let ctl='';
+ if(S.res&&m!='q')ctl=`<button class="btn big" data-a="nxt">${m=='c'&&!S.right?'Nəticə ➜':m=='c'&&S.i==14?'🏆 Qələbə!':'Növbəti ➜'}</button>`;
+ else if(m!='q'&&!S.lock)ctl=`<button class="btn big" data-a="conf" ${S.sel<0?'disabled':''}>✔ TƏSDİQ ET</button>`+(m=='c'?`<button class="btn" data-a="walk">💰 Pulu götür</button>`:'');
+ else if(S.lock&&!S.res)ctl='<p class="gold">Cavab yoxlanılır... 😬</p>';
+ const lf=m=='c'?`<div style="text-align:center">${[['f','50:50'],['a','📊 Auditoriya'],['p','📞 Dost']].map(([k,l])=>`<button class="btn" data-a="life" data-v="${k}" ${S.used[k]||S.lock||S.res?'disabled':''}>${l}</button>`).join('')}</div>`:'';
+ const turn=m=='p'?`<div style="text-align:center;font-size:20px;color:${COL[S.turn]}">🎤 ${esc(S.pl[S.turn].n)} cavab verir</div>`:'';
+ const lad=m=='c'?`<details class="lad" ${innerWidth>800?'open':''}><summary>🏆 Mükafatlar</summary>${PR.map((v,i)=>`<div class="${i==S.i?'cur':''} ${i<S.i?'dn':''} ${SAFE.includes(i)?'sf':''}">${i+1}. ${fmt(v)} AZN${SAFE.includes(i)?' ★':''}</div>`).reverse().join('')}</details>`:'';
+ go(`<div class="card ${m=='c'?'gm':'gm1'}"><div><div class="top">${top}</div>${turn}<div class="qt">${esc(q.t)}</div><div class="as">${ans}</div><div class="msg">${S.msg||''}${S.res&&q.x&&m!='q'?`<br><small>💡 ${esc(q.x)}</small>`:''}</div><div class="ctl">${ctl}</div>${lf}</div>${lad}</div>`)}
+function end(k,prize){
+ clearInterval(S.tm);S.live=0;S.gid++;const sec=Math.round((Date.now()-S.t0)/1000),tm=`${sec/60|0}:${String(sec%60).padStart(2,'0')}`;
+ const st=`<div class="stats"><span>✅ ${S.ok}</span><span>❌ ${S.bad}</span><span>⏱ ${tm}</span></div>`;let h,sh;
+ if(S.mode=='c'){
+  const pr=k=='win'?1e6:k=='walk'?prize:(S.i>9?32000:S.i>4?1000:0);
+  h=`<h1>${k=='win'?'🏆 MİLYONÇU!':k=='walk'?'💰 Pulu götürdün!':'💥 Oyun bitdi'}</h1><h2 class="gold">${fmt(pr)} AZN</h2><p>Çatılan sual: ${k=='win'?15:S.i+1}/15</p>${st}`;
+  sh=k=='win'?"🏆 MILLIONAIRE NIGHT\nMən 15 sualı keçdim və 1.000.000 AZN qazandım! Sən bacararsan?":`🎮 MILLIONAIRE NIGHT\nMən ${S.ok} sualı düz cavablandırdım və ${fmt(pr)} AZN qazandım! Sən bacararsan?`;
+  SFX[pr>0?'win':'bad']();if(k=='win'){confetti();burst(0xffd24a)}}
+ else if(S.mode=='p'){
+  const s=[...S.pl].sort((a,b)=>b.s-a.s),hs=[110,80,60],ord=[1,0,2].filter(i=>s[i]);
+  h=`<h1>🎉 Qalib: ${esc(s[0].n)}!</h1><div class="pod">${ord.map(i=>`<div style="height:${hs[i]+30}px;background:${COL[S.pl.indexOf(s[i])]};color:#000">${['🥇','🥈','🥉'][i]}<br>${esc(s[i].n)}<br>${s[i].s}</div>`).join('')}</div>${s.map((p,i)=>`<div>${i+1}. ${esc(p.n)} — ${p.s} xal (✅${p.ok} ❌${p.w})</div>`).join('')}${st}`;
+  sh=`🏆 MILLIONAIRE NIGHT\nParty qalibi: ${s[0].n} (${s[0].s} xal)! Sən bacararsan?`;SFX.win();confetti()}
+ else{
+  const best=Math.max(S.score,+localStorage.getItem('mn_best')||0);try{localStorage.setItem('mn_best',best)}catch(e){}
+  h=`<h1>⚡ Vaxt bitdi!</h1><h2 class="gold">${S.score} xal</h2><p>Rekord: ${best} xal${S.score>=best&&S.score>0?' 🏅 Yeni rekord!':''}</p>${st}`;
+  sh=`⚡ MILLIONAIRE NIGHT\n60 saniyədə ${S.score} xal topladım! Sən bacararsan?`;SFX.win();if(S.score>=best&&S.score>0)confetti()}
+ S.share=sh;go(`<div class="card c">${h}<button class="btn big" data-a="again">🔁 YENİDƏN OYNA</button><button class="btn" data-a="menu">🏠 Ana menyu</button><button class="btn" data-a="share">📤 Nəticəni paylaş</button></div>`)}
+async function share(){const t=S.share;try{if(!navigator.share)throw 0;await navigator.share({text:t})}catch(e){try{await navigator.clipboard.writeText(t);toast('Kopyalandı! ✅')}catch(_){prompt('Kopyala:',t)}}}
+/* ===== CONTROLS ===== */
+const A={
+ start:modes,menu,nxt,conf:cf,share,x:closeModal,
+ how:()=>modal(`<h2>Necə oynanır?</h2><p style="text-align:left">• Cavabı seç, sonra <b>TƏSDİQ ET</b> düyməsinə bas.<br>• Klassik: 15 sual, 3 yardım (50:50, auditoriya, dost). ★ sönməz məbləğdir.<br>• Party: növbə ilə cavab verin, ən çox xal toplayan qalib olur.<br>• Sürətli: 60 saniyə, sürətli cavab əlavə xal verir.<br>• Klaviatura: 1–4 cavab, Enter təsdiq/növbəti, Esc menyu.</p><button class="btn" data-a="x">Aydındır!</button>`),
+ snd:()=>{snd=!snd;try{localStorage.setItem('mn_snd',snd?1:0)}catch(e){}menu()},
+ fs:()=>{const d=document;d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen().catch(()=>{})},
+ mode:v=>v=='p'?setup():begin(v),
+ pgo:()=>{const n=[...document.querySelectorAll('#names input')].map((e,i)=>({n:e.value.trim()||'Oyunçu '+(i+1),s:0,ok:0,w:0}));begin('p',n)},
+ ans:v=>ans(+v),life:v=>life(v),walk:()=>{if(S.live&&!S.lock&&!S.res)end('walk',S.i>0?PR[S.i-1]:0)},
+ again:()=>S.mode=='p'?begin('p',S.pl.map(p=>({n:p.n,s:0,ok:0,w:0}))):begin(S.mode)
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;SFX.click();const f=A[b.dataset.a];f&&f(b.dataset.v)});
+document.addEventListener('change',e=>{if(e.target.id=='pc')names(+e.target.value);if(e.target.id=='ct')S.cat=e.target.value});
+addEventListener('keydown',e=>{
+ if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ const open=$('#modal').style.display=='flex';
+ if(e.key=='Escape'){open?closeModal():menu();return}
+ if(!S.live||open)return;
+ if(['1','2','3','4'].includes(e.key)){e.preventDefault();ans(+e.key-1)}
+ if(e.key=='Enter'){e.preventDefault();S.res&&S.mode!='q'?nxt():cf()}});
+init3D();menu();
+})();
+</script></body></html>
